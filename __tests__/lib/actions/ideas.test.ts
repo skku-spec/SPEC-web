@@ -229,7 +229,7 @@ describe("updateIdea", () => {
     });
     expect(mock.ideaChain.eq).toHaveBeenCalledWith("id", "idea-1");
     expect(mock.ideaChain.eq).toHaveBeenCalledWith("user_id", "user-1");
-    expect(mockedDeps.revalidatePath).toHaveBeenCalledWith("/ideathon");
+    expect(mockedDeps.revalidatePath).toHaveBeenCalledWith("/ideathon/2026-1");
     expect(mockedDeps.revalidatePath).toHaveBeenCalledWith("/dashboard/ideas");
     expect(mockedDeps.revalidatePath).toHaveBeenCalledWith("/admin/ideas");
   });

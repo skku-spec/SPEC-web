@@ -302,7 +302,7 @@ describe("upsertMyIdeathonProfile", () => {
       }),
       { onConflict: "user_id" },
     );
-    expect(mockedDeps.revalidatePath).toHaveBeenCalledWith("/ideathon");
+    expect(mockedDeps.revalidatePath).toHaveBeenCalledWith("/ideathon/2026-1");
   });
 
   it("allows a blank optional appeal", async () => {
