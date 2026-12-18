@@ -88,7 +88,7 @@ export async function submitIdea(formData: FormData): Promise<ActionResult> {
     return { error: error.message };
   }
 
-  revalidatePath("/ideathon");
+  revalidatePath("/ideathon/2026-1");
   revalidatePath("/dashboard/ideas");
   return { success: true };
 }
@@ -199,7 +199,7 @@ export async function updateIdea(ideaId: string, formData: FormData): Promise<Ac
     return { error: "권한이 없거나 해당 아이디어를 찾을 수 없습니다." };
   }
 
-  revalidatePath("/ideathon");
+  revalidatePath("/ideathon/2026-1");
   revalidatePath("/dashboard/ideas");
   revalidatePath("/admin/ideas");
 

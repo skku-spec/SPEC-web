@@ -258,3 +258,33 @@ body {
     font-size: 15px;
   }
 }
+
+/* ideathon 2026-2 hero: slow drifting color fields (poster palette) */
+@keyframes ideathon-drift-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(8%, -6%, 0) scale(1.12); }
+}
+@keyframes ideathon-drift-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.05); }
+  50% { transform: translate3d(-10%, 8%, 0) scale(0.92); }
+}
+@keyframes ideathon-drift-c {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(6%, 10%, 0) scale(1.18); }
+}
+@keyframes ideathon-scroll-cue {
+  0% { transform: scaleY(0); transform-origin: top; }
+  45% { transform: scaleY(1); transform-origin: top; }
+  55% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+.ideathon-blob-a { animation: ideathon-drift-a 18s ease-in-out infinite; }
+.ideathon-blob-b { animation: ideathon-drift-b 22s ease-in-out infinite; }
+.ideathon-blob-c { animation: ideathon-drift-c 26s ease-in-out infinite; }
+.ideathon-scroll-cue { animation: ideathon-scroll-cue 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .ideathon-blob-a,
+  .ideathon-blob-b,
+  .ideathon-blob-c,
+  .ideathon-scroll-cue { animation: none; }
+}

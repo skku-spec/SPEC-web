@@ -243,6 +243,6 @@ export async function upsertMyIdeathonProfile(formData: FormData): Promise<Actio
     return { success: false, error: error.message };
   }
 
-  revalidatePath("/ideathon");
+  revalidatePath("/ideathon/2026-1");
   return { success: true };
 }

@@ -4,7 +4,43 @@ import Image from "next/image";
 import { ChevronDown, HelpCircle } from "lucide-react";
 import { useState } from "react";
 
-const FAQ_ITEMS = [
+export type IdeathonFaqItem = {
+  readonly question: string;
+  readonly answer: string;
+};
+
+export type IdeathonPartner = {
+  readonly name: string;
+  readonly href?: string;
+  readonly linkLabel?: string;
+  readonly image?: {
+    readonly src: string;
+    readonly alt: string;
+    readonly width: number;
+    readonly height: number;
+    readonly className: string;
+  };
+  readonly description: string;
+  /** Small tag above the name, e.g. "공식 후원사". */
+  readonly category?: string;
+  /** One-line summary under the name. */
+  readonly role?: string;
+  /** Short key points listed under the description. */
+  readonly highlights?: readonly string[];
+};
+
+type IdeathonPartnersFaqSectionProps = {
+  readonly partners?: readonly IdeathonPartner[];
+  readonly partnersSubtitle?: string;
+  readonly faqItems?: readonly IdeathonFaqItem[];
+  /** Background classes for each block. Defaults keep the original white look. */
+  readonly partnersBgClassName?: string;
+  readonly faqBgClassName?: string;
+  /** Surface classes for each partner card. Defaults to the solid white card. */
+  readonly partnerCardClassName?: string;
+};
+
+const FAQ_ITEMS: readonly IdeathonFaqItem[] = [
   {
     question: "아이디어톤 참여 대상은 어떻게 되나요?",
     answer: "SPEC 4기 러너 및 프러너 전원이 참여 대상입니다. 팀 빌딩이 목적이므로 전원 필수로 참석해야 합니다.",
@@ -21,9 +57,9 @@ const FAQ_ITEMS = [
     question: "행사는 무박으로 진행되나요?",
     answer: "네, 1박 2일 몰입형 프로그램으로 진행됩니다. 몰입을 극대화하기 위한 작업 공간과 식사, 간식, 음료가 준비됩니다.",
   },
-] as const;
+];
 
-const PARTNERS = [
+const PARTNERS: readonly IdeathonPartner[] = [
   {
     name: "알파브라더스",
     href: "https://www.alphabrothers.co.kr/",
@@ -45,59 +81,94 @@ const PARTNERS = [
     image: { src: "/images/logos/jungmin.png", alt: "이정민 대표", width: 64, height: 64, className: "object-cover h-16 w-16 rounded-full border border-[#ddd9cc]" },
     description: "AI 솔로 빌더이자 ABLD의 설립자입니다. 생성형 AI 모델 활용, 멀티 에이전트 시스템 설계 및 스타트업 실행 전략 멘토링을 제공합니다.",
   },
-] as const;
+];
 
-export default function IdeathonPartnersFaqSection() {
+export default function IdeathonPartnersFaqSection({
+  partners = PARTNERS,
+  partnersSubtitle = "SPEC의 도전적인 여정을 함께 지원하는 든든한 조력자",
+  faqItems = FAQ_ITEMS,
+  partnersBgClassName = "bg-white",
+  faqBgClassName = "bg-white",
+  partnerCardClassName = "bg-white border border-[#ddd9cc]",
+}: IdeathonPartnersFaqSectionProps = {}) {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   return (
     <section id="partners-faq" className="relative w-full overflow-hidden">
-      <div className="relative w-full py-16 md:py-24 bg-white">
+      <div className={`relative w-full py-16 md:py-24 ${partnersBgClassName}`}>
         <div className="relative z-10 mx-auto max-w-[960px] px-6">
           <div className="mb-12 text-center">
             <h2 className="font-['Pretendard',sans-serif] text-3xl font-semibold tracking-tight text-[#16140f] sm:text-4xl">
               PARTNERS
             </h2>
             <p className="mt-3 font-['Pretendard',sans-serif] text-base text-[#6b6b5e]">
-              SPEC의 도전적인 여정을 함께 지원하는 든든한 조력자
+              {partnersSubtitle}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            {PARTNERS.map((partner) => (
-              <div key={partner.name} className="flex flex-col items-center gap-6 p-6 rounded-lg bg-white border border-[#ddd9cc] text-center">
+          <div className={`grid grid-cols-1 gap-6 max-w-5xl mx-auto ${partners.length === 2 ? "md:grid-cols-2 max-w-3xl" : "md:grid-cols-3"}`}>
+            {partners.map((partner) => (
+              <div key={partner.name} className={`flex flex-col items-center gap-6 p-6 rounded-lg text-center ${partnerCardClassName}`}>
                 <div className="flex items-center justify-center h-16">
-                  <Image
-                    src={partner.image.src}
-                    alt={partner.image.alt}
-                    width={partner.image.width}
-                    height={partner.image.height}
-                    className={partner.image.className}
-                  />
+                  {partner.image ? (
+                    <Image
+                      src={partner.image.src}
+                      alt={partner.image.alt}
+                      width={partner.image.width}
+                      height={partner.image.height}
+                      className={partner.image.className}
+                    />
+                  ) : (
+                    <span
+                      aria-hidden="true"
+                      className="grid h-16 w-16 place-items-center rounded-full bg-[#e8e6dc] font-['Pretendard',sans-serif] text-xl font-semibold text-[#4a4a40]"
+                    >
+                      {partner.name.slice(0, 1)}
+                    </span>
+                  )}
                 </div>
                 <div className="flex flex-col gap-1 items-center">
+                  {partner.category ? (
+                    <span className="mb-1 rounded-full bg-[#FFF0E5] px-2.5 py-1 font-['Pretendard',sans-serif] text-xs font-semibold text-[#FF6C0F]">
+                      {partner.category}
+                    </span>
+                  ) : null}
                   <span className="font-['Pretendard',sans-serif] text-sm font-semibold text-[#16140f]">
                     {partner.name}
                   </span>
-                  <a
-                    href={partner.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-['Pretendard',sans-serif] text-xs text-[#FF6C0F] font-semibold hover:underline"
-                  >
-                    {partner.linkLabel}
-                  </a>
+                  {partner.role ? (
+                    <span className="font-['Pretendard',sans-serif] text-xs text-[#6b6b5e]">{partner.role}</span>
+                  ) : null}
+                  {partner.href ? (
+                    <a
+                      href={partner.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-['Pretendard',sans-serif] text-xs text-[#FF6C0F] font-semibold hover:underline"
+                    >
+                      {partner.linkLabel ?? "자세히 보기"}
+                    </a>
+                  ) : null}
                 </div>
-                <p className="font-['Pretendard',sans-serif] text-sm text-[#4a4a40] leading-relaxed">
+                <p className="break-keep font-['Pretendard',sans-serif] text-sm text-[#4a4a40] leading-relaxed">
                   {partner.description}
                 </p>
+                {partner.highlights && partner.highlights.length > 0 ? (
+                  <ul className="w-full space-y-1.5 border-t border-[#ece8db] pt-4">
+                    {partner.highlights.map((item) => (
+                      <li key={item} className="break-keep font-['Pretendard',sans-serif] text-xs leading-relaxed text-[#4a4a40]">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </div>
             ))}
           </div>
         </div>
       </div>
 
-      <div className="relative w-full py-16 md:py-24 bg-white">
+      <div className={`relative w-full py-16 md:py-24 ${faqBgClassName}`}>
         <div id="faq" className="relative z-10 mx-auto max-w-[720px] px-6">
           <div className="mb-12 text-center">
             <h2 className="font-['Pretendard',sans-serif] text-3xl font-semibold tracking-tight text-[#16140f]">
@@ -109,7 +180,7 @@ export default function IdeathonPartnersFaqSection() {
           </div>
 
           <div className="space-y-4">
-            {FAQ_ITEMS.map((item, idx) => {
+            {faqItems.map((item, idx) => {
               const isOpen = openFaq === idx;
               return (
                 <div key={item.question} className="rounded-lg border border-[#ddd9cc] bg-white overflow-hidden transition-all duration-200">

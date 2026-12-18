@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import IdeathonPage from "@/app/ideathon/page";
+import IdeathonPage from "@/app/ideathon/2026-1/page";
 
 vi.mock("@/app/ideathon/IdeathonScrollHero", () => ({
   IdeathonScrollHero: () => <div>Mocked Ideathon Scroll Hero</div>,

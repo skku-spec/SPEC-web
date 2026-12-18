@@ -9,6 +9,12 @@ import { useUser } from "@/hooks/useUser";
 import { DASHBOARD_ROLES, normalizeRole } from "@/lib/auth-shared";
 import { createClient } from "@/lib/supabase/client";
 
+// Newest edition first. /ideathon redirects to the newest one (app/ideathon/page.tsx).
+const IDEATHON_EDITIONS = [
+  { label: "2026 하반기 (5기)", href: "/ideathon/2026-2" },
+  { label: "2026 상반기 (4기)", href: "/ideathon/2026-1" },
+] as const;
+
 const ROLE_LABEL: Record<string, string> = {
   outsider: "외부인",
   learner: "러너",
@@ -193,9 +199,33 @@ export default function Navbar() {
               </button>
               <div className="dropdown-menu hidden">
                 <div className={`dropdown-container ${dropdownBg} backdrop-blur-sm rounded-lg p-2 mt-2 border`}>
-                  <Link href="/ideathon" className={`dropdown-item block px-4 py-2 ${dropdownText} rounded text-sm font-['Pretendard',sans-serif]`}>
-                    아이디어톤
-                  </Link>
+                  <div className="group/ideathon relative">
+                    <Link
+                      href="/ideathon"
+                      aria-haspopup="true"
+                      className={`dropdown-item block px-4 py-2 ${dropdownText} rounded text-sm font-['Pretendard',sans-serif]`}
+                    >
+                      <span className="flex items-center justify-between gap-3">
+                        아이디어톤
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <path d="M15 6L9 12L15 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      </span>
+                    </Link>
+                    <div className="absolute right-full top-0 hidden pr-2 group-hover/ideathon:block group-focus-within/ideathon:block">
+                      <div className={`dropdown-container ${dropdownBg} backdrop-blur-sm rounded-lg p-2 border`}>
+                        {IDEATHON_EDITIONS.map((edition) => (
+                          <Link
+                            key={edition.href}
+                            href={edition.href}
+                            className={`dropdown-item block px-4 py-2 ${dropdownText} rounded text-sm font-['Pretendard',sans-serif]`}
+                          >
+                            {edition.label}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
                   <Link href="/hackathon" className={`dropdown-item block px-4 py-2 ${dropdownText} rounded text-sm font-['Pretendard',sans-serif]`}>
                     해커톤
                   </Link>
@@ -395,9 +425,19 @@ export default function Navbar() {
                 행사
               </p>
               <div className="mb-6 flex flex-col gap-1">
-                <Link href="/ideathon" onClick={() => setMenuOpen(false)} className="block rounded-lg px-3 py-2.5 font-['Pretendard',sans-serif] text-[15px] font-medium text-[#16140f]/80 transition-colors hover:bg-[#16140f]/5 hover:text-[#16140f]">
+                <p className="px-3 pt-2.5 pb-1 font-['Pretendard',sans-serif] text-[15px] font-medium text-[#16140f]/80">
                   아이디어톤
-                </Link>
+                </p>
+                {IDEATHON_EDITIONS.map((edition) => (
+                  <Link
+                    key={edition.href}
+                    href={edition.href}
+                    onClick={() => setMenuOpen(false)}
+                    className="block rounded-lg py-2 pl-6 pr-3 font-['Pretendard',sans-serif] text-sm font-medium text-[#16140f]/70 transition-colors hover:bg-[#16140f]/5 hover:text-[#16140f]"
+                  >
+                    {edition.label}
+                  </Link>
+                ))}
                 <Link href="/hackathon" onClick={() => setMenuOpen(false)} className="block rounded-lg px-3 py-2.5 font-['Pretendard',sans-serif] text-[15px] font-medium text-[#16140f]/80 transition-colors hover:bg-[#16140f]/5 hover:text-[#16140f]">
                   해커톤
                 </Link>

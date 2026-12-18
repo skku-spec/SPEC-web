@@ -1,6 +1,6 @@
 import { Calendar, Info, MapPin } from "lucide-react";
 
-type TimetableItem = {
+export type TimetableItem = {
   readonly time: string;
   readonly programs: readonly [string, ...string[]];
   readonly details?: readonly string[];
@@ -11,7 +11,14 @@ type TimetableColumnProps = {
   readonly date: string;
   readonly items: readonly TimetableItem[];
   readonly showNote?: boolean;
+  /** "dark" (default) for dark section backgrounds, "light" for light ones. */
+  readonly tone?: "dark" | "light";
 };
+
+const TIMETABLE_TONE = {
+  dark: { line: "border-white/20", dot: "bg-[#16140f]", time: "text-white/50", program: "text-white", detail: "text-white/50" },
+  light: { line: "border-[#16140f]/20", dot: "bg-white", time: "text-[#16140f]/60", program: "text-[#16140f]", detail: "text-[#4a4a40]" },
+} as const;
 
 const TIMETABLE_DAY1: readonly TimetableItem[] = [
   {
@@ -106,23 +113,24 @@ const TIMETABLE_DAY2: readonly TimetableItem[] = [
   },
 ];
 
-function TimetableColumn({ label, date, items, showNote = false }: TimetableColumnProps) {
+export function TimetableColumn({ label, date, items, showNote = false, tone = "dark" }: TimetableColumnProps) {
+  const t = TIMETABLE_TONE[tone];
   return (
     <div>
       <h4 className="font-['Pretendard',sans-serif] text-lg font-semibold text-[#FF6C0F] mb-6 flex items-center gap-2">
         <span className="px-2 py-0.5 rounded bg-[#FF6C0F]/20 text-xs font-semibold">{label}</span>
         {date}
       </h4>
-      <div className="relative border-l border-white/20 pl-6 space-y-6">
+      <div className={`relative border-l ${t.line} pl-6 space-y-6`}>
         {items.map((item) => (
           <div key={item.time} className="relative">
-            <div className="absolute -left-[31px] top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#16140f] border-2 border-[#FF6C0F]" />
-            <span className="inline-block text-xs font-bold text-white/50 mb-0.5 font-['Pretendard',sans-serif]">
+            <div className={`absolute -left-[31px] top-1.5 flex h-4 w-4 items-center justify-center rounded-full ${t.dot} border-2 border-[#FF6C0F]`} />
+            <span className={`inline-block text-xs font-bold ${t.time} mb-0.5 font-['Pretendard',sans-serif]`}>
               {item.time}
             </span>
             <ul className="space-y-1">
               {item.programs.map((program) => (
-                <li key={program} className="font-['Pretendard',sans-serif] text-sm font-semibold text-white">
+                <li key={program} className={`font-['Pretendard',sans-serif] text-sm font-semibold ${t.program}`}>
                   {program}
                 </li>
               ))}
@@ -130,7 +138,7 @@ function TimetableColumn({ label, date, items, showNote = false }: TimetableColu
             {item.details && item.details.length > 0 && (
               <ul className="mt-1 space-y-1">
                 {item.details.map((detail) => (
-                  <li key={detail} className="font-['Pretendard',sans-serif] text-xs text-white/50">
+                  <li key={detail} className={`font-['Pretendard',sans-serif] text-xs ${t.detail}`}>
                     {detail}
                   </li>
                 ))}

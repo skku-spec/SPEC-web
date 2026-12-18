@@ -15,10 +15,10 @@ test("ideathon page keeps unauthenticated submission regression stable", async (
     consoleErrors.push(error.message);
   });
 
-  const response = await page.goto("/ideathon");
+  const response = await page.goto("/ideathon/2026-1");
 
-  expect(response, "/ideathon should return a response").not.toBeNull();
-  expect(response?.ok(), "/ideathon should return OK").toBeTruthy();
+  expect(response, "/ideathon/2026-1 should return a response").not.toBeNull();
+  expect(response?.ok(), "/ideathon/2026-1 should return OK").toBeTruthy();
 
   const submissionSection = page.locator("#submit");
   await submissionSection.scrollIntoViewIfNeeded();
